@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?isi .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi .env}
+      POSTGRES_DB: ${POSTGRES_DB:?isi .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  backend:
+    image: python:3.12-slim
+    working_dir: /srv
+    volumes:
+      - ./backend/app:/srv/app
+      - ./backend/requirements.lock:/srv/requirements.lock:ro
+    environment:
+      APP_ENV: development
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    command: sh -c "pip install -r requirements.lock && python -m uvicorn app.main:app --host 0.0.0.0 --reload"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  frontend:
+    image: node:22-bookworm-slim
+    working_dir: /srv
+    volumes:
+      - ./frontend:/srv
+      - /srv/node_modules
+      - /srv/.next
+    environment:
+      API_ORIGIN: http://backend:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:3000:3000"
+    command: sh -c "npm ci && npm run dev -- --hostname 0.0.0.0"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  pgdata:
