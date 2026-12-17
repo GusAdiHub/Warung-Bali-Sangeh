@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Accounts from "./pengaturan/accounts";
 import Cms from "./cms/cms";
 import { cookies } from "next/headers";
 import { Login } from "./session";
@@ -11,12 +12,14 @@ import { localTime, displayTime } from "./pesanan/model";
 import type { components } from "@/lib/schema";
 
 export default async function StaffPage({
+  accounts = false,
   cms = false,
   calendar,
   bazaar = false,
   board = false,
   create = false,
 }: {
+  accounts?: boolean;
   cms?: boolean;
   calendar?: "kalender" | "aula";
   bazaar?: boolean;
@@ -34,7 +37,7 @@ export default async function StaffPage({
   if (response?.status === 401) return <Login expired />;
   if (!response?.ok) return <Login unavailable />;
   const staff: components["schemas"]["SessionInfo"] = await response.json();
-  if (cms && staff.role !== "owner") redirect("/dashboard");
+  if ((cms || accounts) && staff.role !== "owner") redirect("/dashboard");
   const now = new Date().toISOString();
   const today = localTime(now).slice(0, 10);
   return (
@@ -43,15 +46,19 @@ export default async function StaffPage({
       owner={staff.role === "owner"}
       csrf={staff.csrf_token}
       active={
-        cms
-          ? "cms"
-          : bazaar
-            ? "bazar"
-            : (calendar ?? (board ? "pesanan" : "ringkasan"))
+        accounts
+          ? "pengaturan"
+          : cms
+            ? "cms"
+            : bazaar
+              ? "bazar"
+              : (calendar ?? (board ? "pesanan" : "ringkasan"))
       }
       timestamp={displayTime(now)}
     >
-      {cms ? (
+      {accounts ? (
+        <Accounts csrf={staff.csrf_token} />
+      ) : cms ? (
         <Cms csrf={staff.csrf_token} />
       ) : calendar ? (
         <Calendar

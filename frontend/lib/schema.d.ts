@@ -410,6 +410,41 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/admin/users": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Daftar akun staf */
+    get: operations["accounts_api_v1_admin_users_get"];
+    put?: never;
+    /** Tambah kasir */
+    post: operations["create_cashier_api_v1_admin_users_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/users/{user_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Ubah akun kasir */
+    patch: operations["update_cashier_api_v1_admin_users__user_id__patch"];
+    trace?: never;
+  };
   "/api/v1/health": {
     parameters: {
       query?: never;
@@ -431,6 +466,27 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** Account */
+    Account: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Display Name */
+      display_name: string;
+      /** Username */
+      username: string;
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: "owner" | "cashier";
+      /** Active */
+      active: boolean;
+      /** Version */
+      version: string;
+    };
     /** Agreement */
     Agreement: {
       /** Organization */
@@ -652,6 +708,18 @@ export interface components {
       /** Details */
       details?: string | null;
     };
+    /** CreateCashier */
+    CreateCashier: {
+      /**
+       * Password
+       * Format: password
+       */
+      password: string;
+      /** Username */
+      username: string;
+      /** Display Name */
+      display_name: string;
+    };
     /** Credentials */
     Credentials: {
       /** Username */
@@ -755,6 +823,20 @@ export interface components {
             | components["schemas"]["RayunanRevision"]
           )[]
         | null;
+    };
+    /** EditCashier */
+    EditCashier: {
+      /** Username */
+      username: string;
+      /** Display Name */
+      display_name: string;
+      /** Version */
+      version: string;
+      /**
+       * Action
+       * @constant
+       */
+      action: "edit";
     };
     /** Error */
     Error: {
@@ -1202,6 +1284,21 @@ export interface components {
       /** Reason */
       reason: string | null;
     };
+    /** ResetPassword */
+    ResetPassword: {
+      /**
+       * Password
+       * Format: password
+       */
+      password: string;
+      /** Version */
+      version: string;
+      /**
+       * Action
+       * @constant
+       */
+      action: "reset";
+    };
     /**
      * RetainedItem
      * @description Pertahankan snapshot item milik pesanan ini saat mengubah kuantitas.
@@ -1304,6 +1401,16 @@ export interface components {
       role: string;
       /** Csrf Token */
       csrf_token: string;
+    };
+    /** SetAccess */
+    SetAccess: {
+      /** Version */
+      version: string;
+      /**
+       * Action
+       * @enum {string}
+       */
+      action: "activate" | "deactivate";
     };
     /** State */
     State: {
@@ -3467,6 +3574,247 @@ export interface operations {
       };
       /** @description Format tidak didukung */
       415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Data tidak valid */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Layanan data belum tersedia */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+    };
+  };
+  accounts_api_v1_admin_users_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Account"][];
+        };
+      };
+      /** @description Sesi tidak valid */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Akses ditolak */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Kasir tidak ditemukan */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Konflik data */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Data tidak valid */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Layanan data belum tersedia */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+    };
+  };
+  create_cashier_api_v1_admin_users_post: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Token sesi dari login atau /auth/me */
+        "X-CSRF-Token": string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateCashier"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Account"];
+        };
+      };
+      /** @description Sesi tidak valid */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Akses ditolak */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Kasir tidak ditemukan */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Konflik data */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Data tidak valid */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Layanan data belum tersedia */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+    };
+  };
+  update_cashier_api_v1_admin_users__user_id__patch: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Token sesi dari login atau /auth/me */
+        "X-CSRF-Token": string;
+      };
+      path: {
+        user_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          | components["schemas"]["EditCashier"]
+          | components["schemas"]["ResetPassword"]
+          | components["schemas"]["SetAccess"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Account"];
+        };
+      };
+      /** @description Sesi tidak valid */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Akses ditolak */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Kasir tidak ditemukan */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      /** @description Konflik data */
+      409: {
         headers: {
           [name: string]: unknown;
         };

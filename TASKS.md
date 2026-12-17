@@ -1,5 +1,5 @@
 # Backlog implementasi
-WBS-001 sampai WBS-015 DONE. Produksi menunggu persetujuan pemilik. Baca PRD bagian terkait untuk setiap task; DESIGN hanya untuk UI (002,006,007,009–014 sesuai kebutuhan); TECH bagian terkait untuk setup/backend/test/deploy. Baca gambar hanya saat review visual. Jangan mark DONE tanpa bukti. P0 saja untuk MVP.
+WBS-001 sampai WBS-016 DONE. Produksi menunggu persetujuan pemilik. Baca PRD bagian terkait untuk setiap task; DESIGN hanya untuk UI (002,006,007,009–014 sesuai kebutuhan); TECH bagian terkait untuk setup/backend/test/deploy. Baca gambar hanya saat review visual. Jangan mark DONE tanpa bukti. P0 saja untuk MVP.
 
 | ID | Task | Dependensi | Acceptance |
 |---|---|---|---|
@@ -18,6 +18,7 @@ WBS-001 sampai WBS-015 DONE. Produksi menunggu persetujuan pemilik. Baca PRD bag
 | WBS-013 | **DONE** — Dashboard ringkasan dan hak akses final | 006–010 | angka berdasarkan query nyata, filter dan RBAC |
 | WBS-014 | **DONE** — E2E, keamanan, aksesibilitas, UAT | 007–013 | T01–T15,T17 lulus; owner/cashier review |
 | WBS-015 | **DONE** — Staging, backup/restore, runbook | 014 | T16; approval sebelum produksi |
+| WBS-016 | **DONE** — Manajemen akun kasir oleh pemilik | 004,013 | Daftar staf, tambah, edit, reset kata sandi dan ubah status kasir. T01, T13 |
 
 Status format: TODO / IN_PROGRESS / BLOCKED / DONE. Tambahkan bukti PR/command, keputusan, blocker di bawah ketika dikerjakan. WBS-002 adalah gate visual, bukan izin menambah scope. Deployment produksi di luar eksekusi otomatis.
 
@@ -133,3 +134,14 @@ Status format: TODO / IN_PROGRESS / BLOCKED / DONE. Tambahkan bukti PR/command, 
 - T16 lulus melalui `tests/test_recovery.py`. Backup terenkripsi 0,052 detik dan restore ke DB baru 0,125 detik pada sampel dummy kecil. Satu pesanan, item, pembayaran, audit, menu dan foto cocok beserta relasi dan byte foto. Arsip rusak dan target yang sudah ada ditolak. Durasi ini bukan target operasional.
 - `make check` lulus di salinan terisolasi dengan port E2E 3110/8110. Lint, format, OpenAPI, typecheck, build, Vitest (3), Pytest (55), Playwright paralel (14). `bash -n backend/ops/recovery.sh` dan `git diff --check` lulus.
 - [Runbook staging dan pemulihan](docs/runbook-wbs-015.md) mencakup verifikasi, rollback dan gangguan. Host, lokasi backup, jadwal, retensi, RPO/RTO dan produksi menunggu keputusan pemilik. Belum ada jadwal aktif.
+
+## WBS-016 — DONE (17 Desember 2026)
+
+- Pengaturan → Manajemen akun untuk pemilik di `/dashboard/pengaturan`. Daftar staf, tambah dan edit kasir, atur ulang kata sandi, nonaktifkan dan aktifkan kembali. Akun pemilik hanya ditampilkan. Menggunakan skema yang ada tanpa migrasi.
+- T01 dan T13 di `backend/tests/test_accounts.py` dan `frontend/e2e/accounts.spec.ts` mencakup pembatasan akses, CSRF, konflik perubahan, nama pengguna unik, pencabutan sesi dan audit tanpa kata sandi. Bukti [desktop](docs/design/wbs-016/akun-1440.png) dan [ponsel](docs/design/wbs-016/akun-390.png).
+- `make check` lulus di salinan terisolasi dengan port E2E 3110/8110. Lint, format, OpenAPI, typecheck, build, Vitest (3), Pytest (57), Playwright (15). `git diff --check` lulus. Belum diterapkan ke VM.
+
+## Audit lokal 17 Desember 2026
+
+- [Temuan, bukti dan rekomendasi](docs/audit-2026-12-17.md). `make check` pertama mengalami timeout pada dialog Tambah kasir. Pengulangan tanpa perubahan lulus dengan Vitest (3), Pytest (57) dan Playwright (15). `git diff --check` lulus.
+- Pemeriksaan tambahan mereproduksi ketidaksesuaian harga saat menu berubah dan target DP di atas total. Konfigurasi VM, hak DB aktual dan jadwal backup perlu verifikasi. Belum ada perbaikan atau deployment dari audit ini.

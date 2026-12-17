@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.middleware.base import RequestResponseEndpoint
 
+from app.accounts import router as accounts_router
 from app.auth import DatabaseNotConfigured
 from app.auth_routes import router
 from app.cms_routes import router as cms_router
@@ -15,6 +16,7 @@ app = FastAPI(title="Warung Bali Sangeh")
 app.include_router(router)
 app.include_router(order_router)
 app.include_router(cms_router)
+app.include_router(accounts_router)
 
 
 @app.middleware("http")

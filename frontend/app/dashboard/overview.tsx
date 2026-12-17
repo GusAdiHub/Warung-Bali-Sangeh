@@ -23,7 +23,7 @@ const navigation = [
   { label: "Bazar", Icon: Handshake, id: "bazar" },
   { label: "Rayunan", Icon: Utensils },
   { label: "Menu & Konten", id: "cms", Icon: BookOpen, ownerOnly: true },
-  { label: "Pengaturan", Icon: Settings, ownerOnly: true },
+  { label: "Pengaturan", id: "pengaturan", Icon: Settings, ownerOnly: true },
 ];
 function linksFor(owner: boolean, active: string) {
   return navigation
