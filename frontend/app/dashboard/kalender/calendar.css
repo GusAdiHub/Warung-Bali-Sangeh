@@ -1,0 +1,143 @@
+.month-bar,
+.month-nav,
+.month-sheet form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.month-bar {
+  padding: 12px 18px;
+}
+.month-nav {
+  margin-right: auto;
+  justify-content: space-between;
+}
+.month-nav h2 {
+  justify-content: center;
+  min-width: 150px;
+}
+.month-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+  gap: 18px;
+  margin-top: 16px;
+}
+.month-layout section {
+  padding: 20px;
+  min-width: 0;
+  align-self: start;
+}
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.month-grid > span,
+.month-layout p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.month-grid > span {
+  padding-bottom: 10px;
+  font-weight: 650;
+}
+.month-grid button {
+  border-radius: 8px;
+  min-height: 58px;
+  border: 1px solid var(--line);
+}
+.month-grid button[aria-current] {
+  border-color: var(--green);
+}
+.month-grid button.closed {
+  background: #fff2ed;
+  color: #963621;
+}
+.month-grid button:hover,
+.day-agenda button:hover {
+  background: #edf2eb;
+}
+.month-grid small {
+  display: block;
+  font-size: 11px;
+  line-height: 16px;
+  height: 16px;
+  color: var(--green);
+}
+.month-grid button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.month-grid button[aria-pressed="true"] small,
+.month-grid .closed small {
+  color: inherit;
+}
+.month-layout p {
+  margin: 12px 0 0;
+}
+.month-sheet details {
+  margin-top: 12px;
+  color: var(--green);
+  font-weight: 650;
+  font-size: 14px;
+}
+.month-sheet summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+.month-sheet form {
+  margin-top: 8px;
+  align-items: end;
+}
+.day-agenda button {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding: 14px 6px;
+  color: var(--green);
+}
+.day-agenda button span {
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.day-agenda .warning {
+  color: #963621;
+}
+@media (max-width: 1050px) {
+  .month-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .month-layout section,
+  .month-bar {
+    padding: 12px;
+  }
+  .month-nav {
+    width: 100%;
+    gap: 0;
+  }
+  .month-bar {
+    gap: 6px;
+  }
+  .month-bar button:is(.primary, .secondary) {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .month-grid {
+    gap: 2px;
+  }
+  .month-grid small {
+    font-size: 10px;
+  }
+  .month-grid button {
+    padding: 0;
+  }
+}

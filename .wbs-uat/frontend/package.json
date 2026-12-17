@@ -1,0 +1,39 @@
+{
+  "name": "wbs-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint . --max-warnings 0",
+    "format-check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run app",
+    "e2e": "playwright test",
+    "api:generate": "node scripts/openapi.mjs",
+    "api:check": "node scripts/openapi.mjs --check"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "lucide-react": "1.91.0",
+    "next": "16.5.0",
+    "openapi-fetch": "0.17.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
+    "openapi-typescript": "7.13.0",
+    "prettier": "3.10.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

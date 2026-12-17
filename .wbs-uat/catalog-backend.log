@@ -1,0 +1,116 @@
+INFO:     Started server process [11453]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53169 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53171 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53169 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53169 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53171 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53169 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53180 - "GET /api/v1/public/catalog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53223 - "GET /api/v1/public/catalog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53271 - "GET /api/v1/public/catalog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "GET /api/v1/public/catalog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53360 - "GET /api/v1/public/catalog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53381 - "POST /api/v1/auth/login HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53433 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53435 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53439 - "POST /api/v1/auth/login HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53439 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53469 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53469 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53498 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53499 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53506 - "GET /api/v1/admin/orders/summary?date=2026-12-16&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53509 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53511 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53516 - "GET /api/v1/admin/orders/catalog?q=dj HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53518 - "GET /api/v1/admin/orders/catalog?q=djj HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53518 - "GET /api/v1/admin/orders/catalog?q=d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53518 - "GET /api/v1/admin/orders/catalog?q=a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53518 - "GET /api/v1/admin/orders/catalog?q=aya HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53575 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53576 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53578 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53578 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53909 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53930 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53938 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53941 - "GET /api/v1/admin/orders/catalog?q=ay HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53944 - "GET /api/v1/admin/orders/catalog?q=e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53944 - "GET /api/v1/admin/orders/catalog?q=es HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53949 - "GET /api/v1/admin/orders/catalog?q=g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53951 - "GET /api/v1/admin/orders/catalog?q=gur HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53951 - "GET /api/v1/admin/orders/catalog?q=gura HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53951 - "GET /api/v1/admin/orders/catalog?q=guram HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53951 - "GET /api/v1/admin/orders/catalog?q=g HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54102 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54103 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54105 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54105 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54117 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54117 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54363 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54364 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54366 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54366 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54877 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55256 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55264 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55272 - "GET /api/v1/admin/orders/catalog?q=a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55284 - "GET /api/v1/admin/orders/catalog?q=a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55315 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55343 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55344 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55346 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55346 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55708 - "GET /api/v1/admin/orders/catalog?q=aya HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55724 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55740 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55741 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55743 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55743 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58232 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58260 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58261 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58263 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58263 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58263 - "GET /api/v1/admin/orders/catalog?q=ayam HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60990 - "GET /api/v1/admin/orders/catalog?q=a HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61025 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61026 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61033 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61042 - "GET /api/v1/admin/orders/catalog?q=aya HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61051 - "POST /api/v1/admin/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61051 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61055 - "GET /api/v1/admin/orders/7e658e57-146a-4e3b-ac66-22b44a87db94/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61058 - "POST /api/v1/auth/logout HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:61058 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61066 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61068 - "GET /api/v1/admin/orders/summary?date=2026-12-17&offset=0 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11453]
+INFO:     Started server process [78673]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61631 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61643 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61644 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61646 - "GET /api/v1/admin/cms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61977 - "POST /api/v1/auth/logout HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:61985 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61986 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61993 - "GET /api/v1/admin/orders/summary?date=2026-12-17&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61986 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61993 - "GET /api/v1/admin/orders?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61986 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61993 - "GET /api/v1/admin/cms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62024 - "GET /api/v1/admin/cms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62029 - "GET /api/v1/admin/cms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62753 - "GET /api/v1/health HTTP/1.1" 200 OK

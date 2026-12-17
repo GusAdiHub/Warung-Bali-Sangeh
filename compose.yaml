@@ -17,9 +17,12 @@ services:
     working_dir: /srv
     volumes:
       - ./backend/app:/srv/app
+      - ./backend/alembic.ini:/srv/alembic.ini:ro
+      - ./backend/migrations:/srv/migrations:ro
       - ./backend/requirements.lock:/srv/requirements.lock:ro
     environment:
       APP_ENV: development
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
       PGHOST: db
       PGUSER: ${POSTGRES_USER}
       PGPASSWORD: ${POSTGRES_PASSWORD}

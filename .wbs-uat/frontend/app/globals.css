@@ -1,0 +1,101 @@
+@import "tailwindcss";
+:root {
+  --green: #293d30;
+  --ivory: #f5f0e5;
+  --gold: #b69760;
+  --clay: #8d513b;
+  --ink: #252521;
+  --line: #e5e3db;
+}
+body {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  color: var(--ink);
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #b75b29;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  background: white;
+  color: var(--green);
+  padding: 12px;
+  z-index: 4;
+}
+.skip:focus {
+  top: 12px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.04;
+  vertical-align: middle;
+}
+.brand svg {
+  width: 44px;
+  color: #dabb81;
+}
+.scene {
+  width: 100%;
+  display: block;
+}
+.square {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+}
+.square:hover {
+  background: #7772;
+}
+.opener {
+  display: none;
+}
+dialog {
+  color: inherit;
+  margin: auto;
+  border: none;
+  border-radius: 12px;
+}
+dialog::backdrop {
+  background: #13231788;
+}
+.drawer {
+  margin: 0 0 0 auto;
+  padding: 16px 24px;
+  height: 100dvh;
+  max-height: none;
+  width: min(320px, 90%);
+  background: var(--green);
+  color: white;
+  border-radius: 0;
+}
+.drawer .square {
+  display: grid;
+  margin-left: auto;
+}
+.drawer nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+.drawer nav > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid #ffffff26;
+}
+.drawer nav a:hover {
+  color: #f8d596;
+}
